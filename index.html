@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10131a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ledger">
+<title>Ledger 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Main">
+  <strong class="brand">Ledger <span>2027</span></strong>
+  <a href="#receipts"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts</a>
+  <a href="#cash"><svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Cash</a>
+  <a href="#statements"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Statements</a>
+  <a href="#analysis"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Analysis<i class="dot" hidden></i></span></a>
+</nav>
+<header id="top">
+  <h1 id="title"></h1>
+  <span id="offline" class="badge"></span>
+  <a href="#settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
+  <button id="evaluate" class="primary" type="button">Evaluate<i class="dot" hidden></i></button>
+  <div id="syncbar"><span id="syncText" role="status"></span><button id="syncBtn" type="button"></button></div>
+</header>
+<main id="view" tabindex="-1"></main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><form id="form" novalidate></form></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="acts"><button id="confirmNo" type="button">Cancel</button><button id="confirmYes" type="button" class="primary"></button></div></dialog>
+<input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
