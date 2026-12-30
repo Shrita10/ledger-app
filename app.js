@@ -1,3 +1,4 @@
+import './compat.js';
 import { TYPES, CATS, MON, FIRST_YEAR, parseAmount, validDate, slug, monthSlug, readBackup, planMerge } from './logic.js';
 import { STATUS, WORK, words, guessCat, guessType, evaluate, fingerprint, suggestSettlement, period, summarize, receiptCode, fixCodes } from './rules.js';
 import * as imp from './imports.js';
@@ -269,7 +270,7 @@ function settleSheet(row) {
 let pdfjs;
 async function readStatement(file, card, month) {
   if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return imp.tableStatement(await readTable(file), { type: card.type, month });
-  if (!pdfjs) { pdfjs = await import('./vendor/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; }
+  if (!pdfjs) { pdfjs = await import('./vendor/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = 'pdf-worker.js'; }
   return imp.parseStatement(await imp.pdfLines(await file.arrayBuffer(), pdfjs), { type: card.type, month });
 }
 const merchantKey = m => words(m).slice(0, 2).join(' ');
